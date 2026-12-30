@@ -1,0 +1,17 @@
+version: 2
+updates:
+  # Composer dependencies (runtime and dev). Minor and patch bumps are grouped
+  # into a single PR to keep the noise down; majors open on their own.
+  # No npm entry: the repo commits no package-lock.json, so there is no locked
+  # tree for Dependabot to update.
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      composer-minor-patch:
+        update-types:
+          - minor
+          - patch
